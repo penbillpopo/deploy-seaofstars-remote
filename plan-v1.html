@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地下層主｜遊戲計劃書</title>
+<style>
+:root{--bg:#141021;--card:#241b38;--line:#4a3a72;--text:#ece6f7;--dim:#a99cc9;--gold:#ffd95a;--green:#8dffb0;--red:#ff9a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 18px 80px}
+h1{font-size:30px;color:var(--gold);margin:12px 0 4px}
+h2{font-size:22px;color:var(--gold);margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--line)}
+h3{font-size:18px;color:var(--green);margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.sub{color:var(--dim);font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.card b{color:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:2px}
+.done{background:#1f5a3a;color:var(--green)}
+.new{background:#5a3a1f;color:var(--gold)}
+.grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.grid span:nth-child(odd){color:var(--gold);white-space:nowrap}
+nav a{display:inline-block;color:var(--dim);margin:0 10px 4px 0;font-size:15px}
+a{color:var(--green)}
+.q{border-color:var(--red)}
+.q b{color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+<h1>地下層主</h1>
+<p class="sub">遊戲計劃書 第 1 版 · 2026-12-28 · <a href="./">打開目前的遊戲</a></p>
+<nav>
+<a href="#s1">定位</a><a href="#s2">循環</a><a href="#s3">勇士</a><a href="#s4">地城</a><a href="#s5">村莊</a><a href="#s6">強敵</a><a href="#s7">劇情</a><a href="#s8">經濟</a><a href="#s9">畫面聲音</a><a href="#s10">開發階段</a><a href="#s11">要你決定</a>
+</nav>
+
+<div class="card">
+<p><b>一句話：</b>你是沉睡在地底的核心。往上蓋村莊，往下挖地城，把一個普通孩子養成能擊退災厄的勇士。</p>
+<p><b>類型：</b>直式手機、單手操作的建造養成遊戲。隨時能放下，每次打開 1–3 分鐘就有進展。</p>
+<p><b>長度：</b>主線 5 章，約 4–6 小時，有結局。通關後可以繼續玩。</p>
+<p><b>特色：</b>地城不是用來擋人的，是你親手排的訓練課表。你蓋什麼，他就長成什麼。</p>
+</div>
+
+<h2 id="s1">1. 三個核心樂趣</h2>
+<ol>
+<li><b>看著他長大。</b>成長要看得見：外觀會變、招式會變多、原本打不過的怪變得輕鬆。</li>
+<li><b>每一層都是你的決定。</b>放什麼怪、什麼順序、哪裡讓他喘口氣，是一道一直能調整的題目。</li>
+<li><b>每 5 天一次驗收。</b>先看到強敵的情報，再針對性地訓練，最後看他上場。</li>
+</ol>
+<p>之後每加一個功能，都要能回答「它強化了哪一個樂趣」。答不出來的就不做。</p>
+
+<h2 id="s2">2. 遊戲循環</h2>
+<div class="grid">
+<span>每天</span><span>約 30–40 秒。勇士睡醒、下地城訓練、帶著金幣和成長回村。<i class="tag done">已完成</i></span>
+<span>每 5 天</span><span>強敵來襲。提前看到情報，你有幾天時間改造地城備戰。</span>
+<span>每章</span><span>5 隻強敵，最後一隻是章節頭目。過關解鎖新地帶和新劇情。</span>
+<span>整輪</span><span>5 章到結局，之後開放無盡模式和傳承。</span>
+</div>
+<p>原則：<b>勇士的成長永遠不會歸零。</b>失敗只會損失金幣和時間。</p>
+
+<h2 id="s3">3. 勇士</h2>
+<h3>能力 <i class="tag done">已完成</i></h3>
+<p>生命、力量、速度。打哪種怪就練哪一項，越練越難升，所以地城要跟著變強。</p>
+
+<h3>轉職 <i class="tag new">新</i></h3>
+<p>到了等級門檻，依照他被你練出來的樣子自動轉職，外觀跟著改變。</p>
+<div class="grid">
+<span>Lv10 一轉</span><span>生命最高 → 重甲騎士；力量最高 → 大劍鬥士；速度最高 → 疾風劍士</span>
+<span>Lv30 二轉</span><span>看最高的兩項：生命＋力量 → 聖騎士；力量＋速度 → 劍聖；生命＋速度 → 武僧；三項平均 → 勇者（隱藏）</span>
+</div>
+<p>每個職業有一個固定特性和一個絕招。例如重甲騎士受傷減少，絕招是盾擊暈眩。</p>
+
+<h3>招式：從怪物身上學 <i class="tag new">新</i></h3>
+<p>同一種怪打夠多次，他會領悟對應的招式。例如火蝙蝠打 30 隻學會「火焰斬」。最多帶 3 招，戰鬥中自動使用。這讓你選怪物時多一層考慮：不只看練什麼能力，還看想讓他學什麼。</p>
+
+<h3>鬥志：鼓勵「剛好打得過」 <i class="tag new">新</i></h3>
+<p>險勝時成長加倍，毫髮無傷時成長減半。這樣你會想把每層調到剛好的難度，不會一直放最弱的怪。</p>
+
+<h3>裝備 <i class="tag new">新</i></h3>
+<p>武器、防具、飾品三格。怪物掉素材，村裡的鐵匠鋪打造。裝備會顯示在他身上。</p>
+
+<h2 id="s4">4. 地城（往下）</h2>
+<h3>一層＝房間＋怪物＋寶物 <i class="tag done">已完成 3×3×3</i></h3>
+<p>目標內容量：房間 8 種、怪物 12 種、寶物 8 種、特殊房 5 種。</p>
+
+<h3>怪物（練什麼／教什麼）</h3>
+<div class="grid">
+<span>史萊姆</span><span>生命 <i class="tag done">已有</i></span>
+<span>火蝙蝠</span><span>速度／火焰斬 <i class="tag done">已有</i></span>
+<span>骸骨騎士</span><span>力量／格擋 <i class="tag done">已有</i></span>
+<span>毒菇人</span><span>生命／抗毒</span>
+<span>幽靈</span><span>速度／閃避</span>
+<span>石像鬼</span><span>力量／破甲</span>
+<span>冰狼</span><span>速度／冰刃</span>
+<span>熔岩蟹</span><span>生命／耐熱</span>
+<span>巨魔</span><span>力量／重擊</span>
+<span>暗影刺客</span><span>速度＋力量／連擊</span>
+<span>寶箱怪</span><span>不練能力，掉大量金幣</span>
+<span>幼龍</span><span>三項都練／龍息，非常難打</span>
+</div>
+
+<h3>特殊房（沒有怪物）</h3>
+<ul>
+<li><b>泉水：</b>回復生命，讓他能練得更深</li>
+<li><b>陷阱房：</b>扣血，但練閃避和速度</li>
+<li><b>試煉房：</b>限時打木樁，依成績給獎勵</li>
+<li><b>祭壇：</b>犧牲一些生命，接下來三層成長提高</li>
+<li><b>寶庫：</b>把這趟的金幣翻倍，但門口有守衛</li>
+</ul>
+
+<h3>排課表的學問</h3>
+<ul>
+<li><b>順序很重要。</b>他的生命有限，要安排暖身、主菜、補給，再挑戰。</li>
+<li><b>生態區。</b>同主題連續 3 層會形成一區，有額外加成，畫面也會連成一片。</li>
+<li><b>地帶。</b>每 10 層換一個地帶：洞窟、古代遺跡、熔岩帶、冰晶湖、深淵。越深的怪上限越高，挖掘也越貴。</li>
+</ul>
+
+<h2 id="s5">5. 村莊（往上）</h2>
+<p>每棟建築一層，可以升級。<i class="tag done">已完成 4 種</i> 目標 12 種：</p>
+<div class="grid">
+<span>旅店</span><span>休息更快、生命提高 <i class="tag done">已有</i></span>
+<span>鐵匠鋪</span><span>攻擊提高，之後能打造裝備 <i class="tag done">已有</i></span>
+<span>道場</span><span>訓練效果提高 <i class="tag done">已有</i></span>
+<span>市集</span><span>每天收入 <i class="tag done">已有</i></span>
+<span>餐館</span><span>出發前吃一餐，選當天的加成</span>
+<span>瞭望塔</span><span>更早看到強敵，情報更詳細</span>
+<span>圖書館</span><span>領悟招式更快</span>
+<span>教堂</span><span>輸給強敵時損失減少</span>
+<span>藥草園</span><span>帶藥水下地城</span>
+<span>工坊</span><span>解鎖陷阱和特殊房</span>
+<span>倉庫</span><span>提高離線時能累積的收益</span>
+<span>天文台</span><span>終章用，看見天上的裂縫</span>
+</div>
+<ul>
+<li><b>村民：</b>每棟住一位，會依進度說一句話，例如「聽說他昨天打到 B7 了」。村子因此有人味，也是說故事的方式。</li>
+<li><b>高度里程碑：</b>蓋到 5、10、15 層時村莊外觀升級，並解鎖新建築。終章要蓋到雲上。</li>
+</ul>
+
+<h2 id="s6">6. 強敵與情報</h2>
+<p>這是整個遊戲的節拍器。每 5 天一隻，<b>提前公布情報</b>：</p>
+<div class="card">
+<p><b>霜巨人</b>　3 天後抵達</p>
+<p>特性：攻擊很慢，但一下很痛<br>弱點：怕火焰招式<br>建議：生命 20 以上</p>
+</div>
+<p>看到這張卡，你就知道接下來幾天該放火蝙蝠讓他學火焰斬，並多練生命。這就是「情報、備戰、驗收」的循環。</p>
+<ul>
+<li>每隻強敵有不同機制：重擊型、快攻型、回血型、召喚型、分階段型</li>
+<li>打輸：損失 30% 金幣，同一隻 5 天後再來 <i class="tag done">已完成</i></li>
+<li>每章第 5 隻是頭目，有專屬登場畫面</li>
+</ul>
+
+<h2 id="s7">7. 劇情</h2>
+<p>不打斷遊戲。每章開頭和結尾各 3–4 句對白，平常靠村民的一句話推進。</p>
+<div class="grid">
+<span>序章</span><span>一個走投無路的孩子掉進洞穴，遇見了你。你們立下約定：你給他力量，他守護你。</span>
+<span>第 1 章</span><span><b>洞口的孩子。</b>山賊和食人魔盯上洞穴，第一批村民住了下來。</span>
+<span>第 2 章</span><span><b>王國的懸賞。</b>人類以為你是魔王，派騎士團來討伐。</span>
+<span>第 3 章</span><span><b>地底的鄰居。</b>挖得越深，越發現下面還有別的東西醒著。</span>
+<span>第 4 章</span><span><b>天上的裂縫。</b>真正的災厄從天而降，昨天的敵人來求援。</span>
+<span>第 5 章</span><span><b>塔與深淵。</b>村莊蓋上雲端，地城挖到地心，最後一戰。</span>
+</div>
+<p>結局的最後一幕會依勇士的職業不同。</p>
+
+<h2 id="s8">8. 經濟與解鎖</h2>
+<ul>
+<li><b>金幣：</b>來自打怪、寶箱、市集和強敵獎金，用來蓋和升級。<i class="tag done">已完成</i></li>
+<li><b>魔晶：</b>只從強敵和深層取得，用來解鎖新種類的怪物、房間和建築，順序由你選。</li>
+<li>只用這兩種資源，再加上打造裝備用的怪物素材。不做更多貨幣。</li>
+</ul>
+<p>節奏原則：<b>每擊退一隻強敵，一定有新東西可以玩。</b></p>
+<h3>離線</h3>
+<p>關掉遊戲後勇士照常訓練，最多累積 8 小時。強敵只在你開著遊戲時來。</p>
+<h3>平衡方法</h3>
+<p>每一版都用程式模擬三種玩家（不經營、普通、精打細算）各玩 100 天。目標是普通玩家第一次遇到每隻強敵約有六到七成勝率，而且三種能力路線都能通關。</p>
+
+<h2 id="s9">9. 畫面、聲音、介面</h2>
+<ul>
+<li><b>畫面：</b>維持現在的像素剖面風格。新增日夜變化、每個地帶的色調、強敵登場特寫。</li>
+<li><b>勇士外觀：</b>隨職業和裝備改變，這是成長感最直接的來源。</li>
+<li><b>聲音：</b>村莊、地城、強敵三首音樂，加上打擊、升級、金幣、建造音效。可以靜音。</li>
+<li><b>介面：</b>沿用現在的三段式。新增勇士頁（能力、職業、招式、裝備）、強敵情報卡、圖鑑和設定。</li>
+<li><b>新手引導：</b>前 3 天一步一步帶：看他打、加一層、蓋一棟、迎戰第一隻強敵。</li>
+</ul>
+<h3>技術</h3>
+<ul>
+<li>Godot 網頁版，維持同一個網址。不需要帳號，沒有伺服器，沒有內購。</li>
+<li>存檔在手機瀏覽器裡，清除瀏覽資料或換手機會消失。會加上「匯出／匯入存檔碼」來補救。</li>
+<li>存檔帶版本號，遊戲更新後舊進度還在。</li>
+</ul>
+
+<h2 id="s10">10. 開發階段</h2>
+<p>分 6 個階段，每個階段做完都是一個能玩的版本，更新在同一個網址。</p>
+<div class="card"><b>階段 1　勇士的樣子</b><br>轉職、外觀變化、招式、鬥志、勇士頁。<br><span class="sub">做完後：你能明顯看出自己養出了什麼樣的勇士。</span></div>
+<div class="card"><b>階段 2　備戰的樂趣</b><br>強敵情報卡、弱點、5 種強敵機制、魔晶解鎖。<br><span class="sub">做完後：每 5 天都有一個明確目標要準備。</span></div>
+<div class="card"><b>階段 3　更深的地城</b><br>12 種怪物、8 種房間、特殊房、生態區、5 個地帶。<br><span class="sub">做完後：排課表有很多種做法。</span></div>
+<div class="card"><b>階段 4　更高的村莊</b><br>12 種建築、村民、裝備打造、餐館菜單。<br><span class="sub">做完後：村莊像個活的地方。</span></div>
+<div class="card"><b>階段 5　故事</b><br>5 章劇情、章節頭目、新手引導、結局。<br><span class="sub">做完後：從頭到尾是一個完整的遊戲。</span></div>
+<div class="card"><b>階段 6　打磨</b><br>音樂音效、離線收益、日夜、存檔匯出、整體平衡。<br><span class="sub">做完後：可以拿給朋友玩。</span></div>
+<p>順序的理由：先做你最有感的（勇士），再做讓遊戲有目標的（強敵），內容量和故事放後面。我估計每個階段要做 20–40 分鐘，內容多的階段 3、4 可能更久。</p>
+
+<h3>這一版不做</h3>
+<ul>
+<li>多人、排行榜、帳號（需要伺服器，目前的部署方式做不到）</li>
+<li>內購和廣告</li>
+<li>App Store 上架（之後想做可以，Godot 支援）</li>
+</ul>
+
+<h3>風險</h3>
+<ul>
+<li><b>音樂：</b>我能用程式合成簡單的 8-bit 音樂和音效，品質普通。想要更好的需要另外找授權素材。</li>
+<li><b>美術：</b>目前全部是程式畫的。12 種怪加多種職業外觀做得出來，但細緻度有限。</li>
+<li><b>真機：</b>到現在都只用模擬手機測過，需要你實際玩來回報問題。</li>
+</ul>
+
+<h2 id="s11">11. 需要你決定的兩件事</h2>
+<div class="card q">
+<p><b>① 養一位，還是養一隊？</b></p>
+<p>我建議<b>主線只養一位</b>，感情和成長感最集中。通關後開放「傳承」：老勇士退休當道場師父，你再養下一位，新勇士會繼承一部分能力。</p>
+<p class="sub">另一個選擇是中途加入第二、第三位組成小隊。內容更豐富，但開發量大約多一半，每個人的存在感也會變淡。</p>
+</div>
+<div class="card q">
+<p><b>② 有結局的 4–6 小時，還是能一直掛著玩？</b></p>
+<p>我建議<b>先做有結局的版本</b>，完整度高，也比較容易做得好。無盡模式放在通關後。</p>
+<p class="sub">另一個選擇是純掛機型，沒有結局，數字一直往上。開發較快，但故事和章節的份量會變輕。</p>
+</div>
+<p>兩題都同意我的建議的話，回一句「照計劃」就可以，我會從階段 1 開始。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地下層主｜我認為最好玩的做法</title>
+<style>
+:root{--bg:#141021;--card:#241b38;--line:#4a3a72;--text:#ece6f7;--dim:#a99cc9;--gold:#ffd95a;--green:#8dffb0;--red:#ff9a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.vs{display:grid;grid-template-columns:1fr;gap:0;margin:12px 0}
+.vs div{padding:10px 14px;border:2px solid var(--line)}
+.vs div:first-child{background:#1b1630;border-radius:10px 10px 0 0;border-bottom:0}
+.vs div:last-child{background:var(--card);border-radius:0 0 10px 10px}
+.vs small{display:block;color:var(--dim);font-size:13px}
+.flow{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.flow p{margin:2px 0}
+.flow .ar{color:var(--dim);text-align:center;margin:0}
+main{max-width:720px;margin:0 auto;padding:20px 18px 80px}
+h1{font-size:30px;color:var(--gold);margin:12px 0 4px}
+h2{font-size:22px;color:var(--gold);margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--line)}
+h3{font-size:18px;color:var(--green);margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.sub{color:var(--dim);font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.card b{color:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:2px}
+.done{background:#1f5a3a;color:var(--green)}
+.new{background:#5a3a1f;color:var(--gold)}
+.grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.grid span:nth-child(odd){color:var(--gold);white-space:nowrap}
+nav a{display:inline-block;color:var(--dim);margin:0 10px 4px 0;font-size:15px}
+a{color:var(--green)}
+.q{border-color:var(--red)}
+.q b{color:var(--red)}
+.keep{border-color:#2f8a4e}.keep b{color:var(--green)}
+.cut{border-color:#a83a4a}.cut b{color:var(--red)}
+.phone{background:#141021;border:3px solid #5a4a8a;border-radius:18px;padding:10px;margin:14px auto;max-width:340px;font-size:14px;line-height:1.5}
+.phone .bar{background:#241b38;border:2px solid #4a3a72;border-radius:8px;padding:6px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.phone .row{background:#30264a;border:2px solid #4a3a72;border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.phone .btn{background:#4a3a80;border:2px solid #7a6ab0;border-radius:6px;padding:6px 12px;white-space:nowrap}
+.phone .go{background:#2f8a4e;border-color:#5fba7e;text-align:center;padding:10px;border-radius:8px;margin-top:8px}
+.phone .gold{color:var(--gold)}.phone .up{color:var(--green)}.phone .down{color:var(--red)}.phone .dim{color:var(--dim)}
+.phone .tabs{display:flex;gap:6px;margin-bottom:8px}.phone .tabs span{flex:1;text-align:center;background:#30264a;border:2px solid #4a3a72;border-radius:6px;padding:5px 0}
+.phone .tabs .on{background:#5a4390;border-color:var(--gold);color:var(--gold)}
+.cap{text-align:center;color:var(--dim);font-size:14px;margin-top:-6px}
+</style>
+</head>
+<body>
+<main>
+<h1>我認為最好玩的做法</h1>
+<p class="sub">地下層主 · 2026-12-29 · 這份不是照你的提案寫的 · 沒有動程式 · <a href="redesign-v4.html">上一份報告</a></p>
+<nav>
+<a href="#a">結論</a><a href="#b">檢討</a><a href="#c">你的提案</a><a href="#d">三條路</a><a href="#e">我的設計</a><a href="#f">一場怎麼玩</a><a href="#g">村莊</a><a href="#h">弱點</a><a href="#i">驗證</a><a href="#j">決定</a>
+</nav>
+
+<h2 id="a">A. 結論</h2>
+<div class="card">
+<p><b>我不建議照你上一個提案做。</b>我認為它會比現在的版本好一點，但很可能再做完一次，你還是覺得不夠吸引人。</p>
+<p>我會選的做法是：<b>把下地城變成一場一場的「遠征」。</b>小隊自動戰鬥，但每打完一層，你要從三個強化裡選一個，並決定繼續往下還是帶著戰利品撤退。全滅會損失這一場的收穫。</p>
+<p>這是我認為最可能好玩的版本，但<b>我沒辦法保證</b>。好不好玩只能靠玩來確認，所以這份報告最重要的部分是第 I 節：用最小的代價驗證它。</p>
+</div>
+
+<h2 id="b">B. 先檢討前四版</h2>
+<p>我們做了四個方向，每一次都是整套做完，你玩了覺得不對。我認為原因有三個，其中兩個是我的問題。</p>
+<ul>
+<li><b>我太快照著做。</b>你提出方向，我分析「做不做得到」，然後就做了。我很少認真反對，也沒有在動工前問：「玩家每分鐘要做什麼決定？」</li>
+<li><b>我的測試只能證明沒有 bug，不能證明好玩。</b>三套自動測試、機器人跑整局，這些都通過了，而遊戲還是不吸引人。我把「測試通過」說得好像是品質保證，這會誤導你。</li>
+<li><b>每次都是先把系統堆滿，再看核心好不好玩。</b>順序反了。任務、成就、音效、劇情都做了，核心循環卻沒有被單獨驗證過。</li>
+</ul>
+<p>所以這次我提議換一個做法：先只做核心，你玩過說好，才做其他的。</p>
+
+<h2 id="c">C. 你的最新提案：我同意和不同意的地方</h2>
+<h3>同意</h3>
+<ul>
+<li><b>五層、魔王、地層下陷。</b>有節奏，畫面乾淨，我會保留。</li>
+<li><b>只有四個人。</b>人少才會在意每一個。</li>
+<li><b>拿掉材料和製作。</b>那是照抄來的系統，在我們這裡只是雜事。</li>
+<li><b>勇士在村裡自己過生活。</b>這是這個遊戲看起來有生命的原因。</li>
+</ul>
+<h3>不同意</h3>
+<div class="card cut"><p><b>① 「沒有挑戰性」不是真正的病因。</b></p>
+<p>真正的問題是：你幾乎沒有需要做的決定，而且做了也沒有後果。在一個自動進行的遊戲裡只把難度調高，得到的不是挑戰，是等待：打不過，就掛著等他們變強。</p></div>
+<div class="card cut"><p><b>② 手動配點會變成雜事。</b></p>
+<p>配點聽起來是策略，實際上是「解一次就結束」的題目。找到最好的配法之後，每次升級就只是照著按。四個人、每級三點，大部分時間你在做沒有思考的重複操作。我設計怪物特性就是為了救它，但那是在補一個本身不夠好的機制。</p></div>
+<div class="card cut"><p><b>③ 交往系統現在不該做。</b></p>
+<p>它需要大量的文字、表情和事件才會讓人在意，而我們的美術是程式畫的小人，沒有任何劇本。做出來大概會是兩個數字條在漲。它也和戰鬥核心離得最遠。裝潢比較便宜，可以當成獎勵來做。</p></div>
+<div class="card cut"><p><b>④ 一直改方向本身是最大的成本。</b></p>
+<p>這不是在怪你，方向不對本來就該改。但我們改方向的依據一直是「想像中會好玩」，然後花幾個小時做完才驗證。這個流程要換。</p></div>
+
+<h2 id="d">D. 三條路比較</h2>
+<p>我用四個標準來看：你多常要做決定、決定有沒有後果、同樣的內容能玩多久、適不適合手機上的一小段時間。</p>
+<h3>路線一：現在的版本（經營放置）</h3>
+<p>決定很少，沒有後果。耐玩度完全靠內容量，而我們的內容量大約是參考對象的五分之一，這個差距補不起來。</p>
+<h3>路線二：你的提案（配點養成加生活模擬）</h3>
+<p>卡關時會有一陣子需要思考，但解開之後又回到掛機。失敗的代價輕。耐玩度還是靠內容量。生活系統很貴，而且容易做得很空。</p>
+<h3>路線三：遠征（我選這個）</h3>
+<p>每三十秒到一分鐘就有一個選擇，而且選擇會互相影響。每一場都可能失敗，失敗有代價。因為強化是隨機出現的，同樣的五層每次打起來都不一樣，所以少量的內容可以撐很久。一場五到八分鐘，剛好是手機上的一段空檔。</p>
+<p>我選它的最大理由是<b>它最適合我們的條件</b>。我能大量產出的是規則和數值，不是美術和劇情。路線三的樂趣來自規則的組合，路線一和二的樂趣來自內容的數量。</p>
+
+<h2 id="e">E. 我的設計：遠征</h2>
+<div class="card"><p><b>一句話：</b>你帶四個人往下打五層。他們自己打，你決定他們這一趟變成什麼樣子，以及什麼時候該收手。</p></div>
+<h3>一場遠征的規則</h3>
+<ol>
+<li><b>出發。</b>四個人從第 1 層開始，自動戰鬥。</li>
+<li><b>每打完一層，三選一。</b>出現三個隨機的強化，你選一個。只在這一場有效。</li>
+<li><b>血量不會自己回滿。</b>受的傷會帶到下一層，這是壓力的來源。</li>
+<li><b>每層之間可以撤退。</b>撤退就帶著目前的戰利品回村。繼續往下，獎勵更好，但如果全滅，這一場的戰利品只剩一半。</li>
+<li><b>第 5 層是魔王。</b>打贏就地層下陷，開啟下一章，並拿到這一章的大獎。</li>
+</ol>
+<p>整個遊戲的張力來自兩個問題：「這三個我選哪個？」和「要不要再下一層？」這兩個問題每一場都會問你四五次，而且沒有標準答案。</p>
+
+<h3>強化的例子</h3>
+<p>強化不是單純的數字加成，而是會互相搭配的效果，這樣選擇才有意思。</p>
+<div class="grid">
+<span>連鎖閃電</span><span>術士的攻擊會彈到第二隻怪</span>
+<span>嗜血</span><span>鬥士每打倒一隻，回復 8% 生命</span>
+<span>盾牆</span><span>騎士生命越低，全隊受到的傷害越少</span>
+<span>穿甲箭</span><span>游俠無視厚甲</span>
+<span>背水一戰</span><span>全隊生命低於一半時，攻擊 +40%</span>
+<span>補給</span><span>現在全隊回復 30% 生命（不拿強化，換續航）</span>
+<span>貪婪</span><span>這一場金幣 +50%，但怪物攻擊 +15%</span>
+</div>
+<p>「嗜血」加「背水一戰」會形成一種刻意壓低血量的打法；「貪婪」是在賭自己撐得住。第一版我會做三十個左右，這對我來說是加資料，成本很低。</p>
+
+<h3>怪物特性仍然保留</h3>
+<p>厚甲、迅捷、成群、重擊、劇毒這五種特性我會留著，而且出發前就告訴你這一章有哪些。它們讓某些強化在這一章特別值錢，例如有厚甲的章節，「穿甲箭」就是你最想看到的。</p>
+
+<h3>你在戰鬥中做什麼</h3>
+<p>戰鬥是自動的。我想加一個簡單的操作：全隊有一條共用的「氣勢」，滿了可以點一位勇士放大招。這讓你在看戰鬥的那三十秒不是只能等。這一項我沒有把握，原型裡可以先不做，試過再決定。</p>
+
+<h3>配點和裝備怎麼辦</h3>
+<ul>
+<li><b>沒有手動配點。</b>每個人的成長由職業決定，這一場的「配法」由你選的強化決定。</li>
+<li><b>裝備保留，而且直接買。</b>三個部位，在村裡用金幣買，是永久的。它是你兩場之間的主要花錢目標。</li>
+<li><b>職業由你指定，可以轉職。</b>四個人怎麼組是出發前最大的決定。</li>
+<li><b>沒有抽角色。</b>四位固定的夥伴，隨章節加入。</li>
+</ul>
+
+<h2 id="f">F. 一場實際玩起來的樣子</h2>
+<div class="phone">
+<div class="bar"><b class="gold">B2 打通</b><span class="dim">全隊生命 71%</span></div>
+<div class="row"><span><b>嗜血</b><br><span class="dim">鬥士每打倒一隻回 8% 生命</span></span><span class="btn">選</span></div>
+<div class="row"><span><b>穿甲箭</b><br><span class="dim">游俠無視厚甲</span><br><span class="up">B4 有厚甲</span></span><span class="btn">選</span></div>
+<div class="row"><span><b>補給</b><br><span class="dim">全隊立刻回 30% 生命</span></span><span class="btn">選</span></div>
+</div>
+<p class="cap">打完一層：三選一（示意）</p>
+<p>這裡的掙扎是：現在血量還行，要為了 B4 的厚甲先拿穿甲箭，還是拿嗜血讓後面比較好撐？</p>
+<div class="phone">
+<div class="bar"><b class="gold">B3 打通</b><span class="down">全隊生命 38%</span></div>
+<div class="row"><span>目前戰利品</span><span class="gold">420 金、1 魔晶</span></div>
+<div class="row"><span>下一層：B4 石像鬼</span><span class="down">厚甲</span></div>
+<div class="row"><span>預估</span><span class="down">有風險</span></div>
+<div class="tabs"><span>帶著 420 金撤退</span><span class="on">繼續往下</span></div>
+<div class="bar"><span class="dim">全滅的話只能帶回 210 金</span></div>
+</div>
+<p class="cap">每層之間：撤退或繼續（示意）</p>
+<p>大致的時間：出發後約四十秒打完第一層，選強化；每層四十到九十秒；整場五到八分鐘。贏了很爽，輸了你會知道自己是在哪一步貪心的。</p>
+
+<h2 id="g">G. 村莊的角色</h2>
+<p>村莊是兩場遠征之間的地方，也是你喜歡的那個畫面。它有三個功能。</p>
+<ul>
+<li><b>恢復。</b>打完回來，四個人會自己去吃飯、睡覺、休息，就像現在這樣。恢復到能再出發需要一點時間，村莊蓋得越好，恢復越快，吃好睡好還會帶著加成出發。</li>
+<li><b>永久成長。</b>用戰利品買裝備、升級建築、解鎖新的強化種類。這是你每一場之後「變強了一點」的感覺來源。</li>
+<li><b>他們的生活。</b>每人有自己的房間。裝潢當成通關獎勵和花錢目標：打倒魔王拿到家具，擺進去看得到。這比做一整套「需求系統」便宜很多，效果差不多。</li>
+</ul>
+<h3>放置的部分</h3>
+<p>已經打通的章節可以派小隊「自動遠征」，不用你選，收穫打折。這樣你不想專心玩的時候它還是在賺；想推新的章節時才需要自己上。離開遊戲時，自動遠征照常進行。</p>
+
+<h2 id="h">H. 這個設計的弱點</h2>
+<ul>
+<li><b>它不再是純放置。</b>推進度時你必須看著並做選擇。如果你要的是像《獵魔村物語》那樣整天掛著看，這個設計不適合。</li>
+<li><b>運氣會讓人不爽。</b>有時候三個強化都不是你要的。可以用「每場可以重抽一次」來緩和，但不會完全消失。</li>
+<li><b>平衡還是很難。</b>強化之間會出現我沒想到的超強組合。這類遊戲出現強力組合其實是樂趣的一部分，但太誇張會讓遊戲變簡單。</li>
+<li><b>它離你最初的想法更遠了。</b>「我是地下層主，培養我的勇士」這個幻想，在這個設計裡變成「我是帶隊的人」。</li>
+<li><b>這是第五個方向。</b>我剛才還在說一直改方向是最大的成本，現在自己又提一個。差別只在這次我要求先驗證再投入。</li>
+</ul>
+<h3>關於上架</h3>
+<p>你要的是不討好的說法：以目前的美術和聲音（程式畫的像素圖、合成音效），這個遊戲可以上架，但在同類遊戲裡不會顯眼。玩法做對能讓人留下來，但讓人點進來的是截圖。如果上架後要有人玩，之後需要找人做美術。這件事不急，但不該假裝它不存在。</p>
+
+<h2 id="i">I. 怎麼驗證</h2>
+<p>這是整份報告我最在意的部分。</p>
+<div class="card"><b>原型只做這些：</b><br>
+一場五層的遠征、自動戰鬥、每層三選一（先做十五個強化）、撤退或繼續、全滅扣一半、一隻魔王、怪物特性。四個固定的人。沿用現在的美術和戰鬥程式。<br><br>
+<b>不做：</b>村莊的任何改動、裝備、轉職、裝潢、自動遠征、任務、存檔轉換。</div>
+<p>這大約是一個半到兩小時的工作。做完之後請你連玩三場，然後回答一個問題：</p>
+<div class="card q"><p><b>打完一場，你會不會想馬上再來一場？</b></p></div>
+<ul>
+<li><b>會：</b>核心成立。接著才做村莊、裝備、章節、自動遠征。</li>
+<li><b>不會：</b>這條路就停，我們只損失兩小時。那時候我們會有一個具體的東西可以討論「哪裡不對」，比現在憑想像討論準確得多。</li>
+</ul>
+<p>現在的版本我會保留在另一個網址，原型放新的網址，兩個可以對照著玩。</p>
+
+<h2 id="j">J. 需要你決定的事</h2>
+<div class="card q">
+<p><b>只有一個決定：要不要做這個原型？</b></p>
+<p>我建議做。它是三條路裡唯一能用兩小時驗證核心的。</p>
+<p class="sub">如果你看完還是比較想要上一份報告的做法（配點、買裝備、生活），我也會做。但我會堅持同一個條件：先只做核心的最小循環給你試，確認有挑戰感，才做生活和交往。</p>
+</div>
+</main>
+</body>
+</html>

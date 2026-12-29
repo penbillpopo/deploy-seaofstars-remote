@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地下層主｜四項調整分析</title>
+<style>
+:root{--bg:#141021;--card:#241b38;--line:#4a3a72;--text:#ece6f7;--dim:#a99cc9;--gold:#ffd95a;--green:#8dffb0;--red:#ff9a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.vs{display:grid;grid-template-columns:1fr;gap:0;margin:12px 0}
+.vs div{padding:10px 14px;border:2px solid var(--line)}
+.vs div:first-child{background:#1b1630;border-radius:10px 10px 0 0;border-bottom:0}
+.vs div:last-child{background:var(--card);border-radius:0 0 10px 10px}
+.vs small{display:block;color:var(--dim);font-size:13px}
+.flow{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.flow p{margin:2px 0}
+.flow .ar{color:var(--dim);text-align:center;margin:0}
+main{max-width:720px;margin:0 auto;padding:20px 18px 80px}
+h1{font-size:30px;color:var(--gold);margin:12px 0 4px}
+h2{font-size:22px;color:var(--gold);margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--line)}
+h3{font-size:18px;color:var(--green);margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.sub{color:var(--dim);font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.card b{color:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:2px}
+.done{background:#1f5a3a;color:var(--green)}
+.new{background:#5a3a1f;color:var(--gold)}
+.grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.grid span:nth-child(odd){color:var(--gold);white-space:nowrap}
+nav a{display:inline-block;color:var(--dim);margin:0 10px 4px 0;font-size:15px}
+a{color:var(--green)}
+.q{border-color:var(--red)}
+.q b{color:var(--red)}
+.keep{border-color:#2f8a4e}.keep b{color:var(--green)}
+.cut{border-color:#a83a4a}.cut b{color:var(--red)}
+svg{display:block;width:100%;height:auto;margin:10px 0;background:#1b1630;border-radius:10px}
+svg text{font:13px -apple-system,"PingFang TC",sans-serif;fill:#ece6f7}
+</style>
+</head>
+<body>
+<main>
+<h1>四項調整分析</h1>
+<p class="sub">地下層主 · 2026-12-29 · 還沒動工，等你確認 · <a href="./">目前的遊戲</a> · <a href="plan.html">提案第 2 版</a></p>
+<nav>
+<a href="#r1">① 抽卡招募</a><a href="#r2">② 一層層爬</a><a href="#r3">③ 固定樓層</a><a href="#r4">④ 組隊</a><a href="#loop">新的循環</a><a href="#impact">影響</a><a href="#work">工作量</a><a href="#ask">要你決定</a>
+</nav>
+
+<div class="card">
+<p><b>結論：</b>四項都做得到，而且彼此很搭。合起來，地城會從「每個人各自挑一層刷怪」變成「一支隊伍從上面一層一層打下去的遠征」。</p>
+<p>它們還順便解決了我用機器人測試時看到的兩個問題：沒有人願意去打掉食材的弱怪，以及太弱的勇士找不到能打的樓層。</p>
+<p><b>代價：</b>「地城由你設計」會消失。那是提案第 2 版裡我們和《獵魔村物語》最大的不同點，這一點需要你知道。</p>
+</div>
+
+<h2 id="r1">① 招募改成花錢抽卡</h2>
+<h3>我的理解</h3>
+<p>勇士不會自己走來村口。你想要人的時候，花錢到卡池抽一位。另外，你可以叫某位勇士去買裝備。</p>
+<h3>設計</h3>
+<ul>
+<li><b>招募所</b>取代現在的「村口訪客」。點進去有兩個卡池：
+<div class="grid">
+<span>一般池</span><span>花金幣。每抽一次價格上漲一些。</span>
+<span>精選池</span><span>花魔晶（打頭目才有）。英雄和傳說的機率高很多。</span>
+</div></li>
+<li><b>機率直接寫在畫面上</b>，例如普通 60%、稀有 28%、英雄 10%、傳說 2%。</li>
+<li><b>保底：</b>每抽 10 次，至少一位英雄以上。</li>
+<li><b>職業：</b>因為第 ④ 項需要四種職業湊齊，卡池會顯示「你現在缺哪個職業」，並讓缺的職業機率加倍。不然一直抽不到騎士會很煩。</li>
+<li><b>住不下時：</b>先顯示抽到誰，再讓你選「替換掉某一位」或「放棄這位」。</li>
+<li>瞭望塔的作用改成「提高一般池的好機率」。</li>
+</ul>
+<h3>推薦買裝備</h3>
+<p>在勇士的頁面加三顆按鈕：<b>推薦買武器、推薦買防具、推薦買藥水</b>。按了之後，他下次回村會優先去買，而且願意把錢花光（平常他只肯花一部分）。錢不夠時，畫面會告訴你還差多少。</p>
+<h3>影響</h3>
+<ul>
+<li>招募變成金幣的大出口。這是好事：機器人測試顯示後期金幣會堆到幾十萬沒地方花。</li>
+<li>沒有真錢交易，所以沒有 App Store 對「付費轉蛋」的限制。機率我們本來就公開。</li>
+</ul>
+
+<h2 id="r2">② 地城一層一層爬</h2>
+<h3>我的理解</h3>
+<p>現在右邊有一條直通到底的梯子，勇士可以直接下到 B5。你要的是：走完 B1 才能到 B2。</p>
+<svg viewBox="0 0 340 150">
+<text x="60" y="16">現在</text><text x="230" y="16">調整後</text>
+<g stroke="#5a4a8a" fill="#241b38"><rect x="10" y="24" width="140" height="34"/><rect x="10" y="62" width="140" height="34"/><rect x="10" y="100" width="140" height="34"/>
+<rect x="190" y="24" width="140" height="34"/><rect x="190" y="62" width="140" height="34"/><rect x="190" y="100" width="140" height="34"/></g>
+<line x1="138" y1="24" x2="138" y2="134" stroke="#ffd95a" stroke-width="4"/>
+<polyline points="318,30 318,58 202,58 202,96 318,96 318,134" fill="none" stroke="#ffd95a" stroke-width="4"/>
+<polyline points="318,41 202,41" stroke="#8dffb0" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<polyline points="202,79 318,79" stroke="#8dffb0" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<text x="24" y="46">B1</text><text x="24" y="84">B2</text><text x="24" y="122">B3</text>
+</svg>
+<h3>設計</h3>
+<ul>
+<li>樓梯左右交錯。進 B1 從右邊，走到左邊才有往下的樓梯。</li>
+<li><b>要打倒擋路的怪才能通過。</b>對強的隊伍來說，淺層幾秒就清掉。</li>
+<li>隊伍會一直往下，直到有人快撐不住，全隊才回村。「這次打到 B7」變成很清楚的進度。</li>
+</ul>
+<h3>要處理的問題：路程</h3>
+<p>全部 25 層，如果每次都從 B1 走，光走路就要兩分鐘，來回四分鐘，後期會很拖。我建議：</p>
+<ul>
+<li><b>傳送點：</b>每打倒一隻守層頭目，就開通那個地帶的傳送點。隊伍可以從最近的傳送點出發。</li>
+<li><b>回村：</b>撤退時直接傳回村口，不用再走上來。</li>
+</ul>
+<p>村莊那邊的梯子維持直通，因為勇士回村只是去吃飯睡覺。</p>
+
+<h2 id="r3">③ 每層的怪物和佈景固定</h2>
+<h3>我的理解</h3>
+<p>不要選怪物、選房間。你只需要兩個動作：花錢升級某一層，以及花錢往下開新的一層。</p>
+<h3>設計</h3>
+<ul>
+<li>25 層各有固定的怪物和佈景，寫在一張表裡。例如洞窟：B1 史萊姆、B2 毒菇人、B3 火蝙蝠、B4 酒桶怪、B5 骸骨兵。</li>
+<li>點樓層只看到：這層是什麼怪、掉什麼、<b>升級</b>按鈕。原本那個選房間、選怪物、調數量的大畫面拿掉。</li>
+<li>每個地帶仍然保證有食材、藥草、酒料和裝備材料。</li>
+</ul>
+<h3>和第 ② 項的關係</h3>
+<p>因為隊伍會經過每一層，所有材料都會自然流進村莊。之前「沒人打食材怪、餐館斷貨」的問題就不存在了。</p>
+<h3>「升級」是什麼意思，需要你確認</h3>
+<p>如果升級讓怪變強，剛抽到的 1 級新人會連 B1 都過不去。所以我建議：<b>升級只讓這層更「肥」</b>（怪更多、金幣和掉落更多），怪的強度只由深度決定。</p>
+
+<h2 id="r4">④ 四個職業湊齊就自動組隊</h2>
+<h3>我的理解</h3>
+<p>騎士、鬥士、游俠、術士各一位，會自己組成一隊一起行動。你不用手動編隊。</p>
+<h3>設計</h3>
+<ul>
+<li><b>自動配對：</b>四種職業各一、等級相近的人組成一隊。12 位勇士最多 3 隊。</li>
+<li><b>一起行動：</b>在村口集合、一起下去、一起打、一起回來。</li>
+<li><b>分工：</b>騎士站前面吸引攻擊，鬥士近戰，游俠在後面射，術士打全場。這些能力現在都已經有了，組隊後才真的用得上。</li>
+<li><b>完整隊伍加成：</b>四職業齊全時經驗和金幣 +15%。這給你抽特定職業的理由。</li>
+<li><b>湊不齊的人：</b>2–3 人也會組成小隊出發，只是沒有加成、走不深。只剩 1 人就自己在淺層打。</li>
+<li>勇士名單改成依隊伍分組顯示，並標示「第一隊最深到 B12」。</li>
+</ul>
+<h3>要處理的問題：等人</h3>
+<p>每個人餓和累的速度不同。隊伍回村後，要等所有人都吃飽睡好才能再出發，先好的人會站著等。我會讓大家回村時把所有需求一次補滿，把等待壓到最短，再用模擬器確認收入不會因此掉太多。</p>
+
+<h2 id="loop">四項合起來的新循環</h2>
+<div class="flow">
+<p>花錢到卡池<b>抽勇士</b></p><p class="ar">↓</p>
+<p>四種職業湊齊，<b>自動組隊</b></p><p class="ar">↓</p>
+<p>隊伍從傳送點出發，<b>一層一層打下去</b></p><p class="ar">↓</p>
+<p>有人撐不住，全隊傳回村莊</p><p class="ar">↓</p>
+<p>賣材料、吃飯、睡覺、買裝備（你可以<b>推薦</b>）</p><p class="ar">↓</p>
+<p>你用賺到的錢：升級樓層、開新的一層、蓋村莊、再抽人</p>
+</div>
+<p>你的決策重心會從「設計地城」移到「經營村莊、養隊伍」。</p>
+
+<h2 id="impact">對現有遊戲的影響</h2>
+<div class="card keep"><b>完全保留</b><br>村莊所有建築、四種需求、兩個錢包、製作與商店、學院技能、研究、強化爐、核心、守層頭目、強敵來襲、轉生、任務和成就的機制、音效、存檔、三套自動測試、整個介面風格。</div>
+<div class="card"><b>要改寫</b><br>
+勇士下地城的行為（最大的一塊：從個人改成隊伍遠征）<br>
+招募（訪客改成卡池）<br>
+地城的美術（樓梯改成左右交錯）<br>
+樓層畫面（大幅簡化）<br>
+懸賞的意義（改成「在這層多打幾輪」）<br>
+任務文字、整局機器人、全部數值重新平衡</div>
+<div class="card cut"><b>會拿掉</b><br>選怪物、選房間、調怪物數量；村口的訪客和倒數。</div>
+<p>遊戲還沒上架，所以舊存檔我會直接重置，不做轉換。</p>
+
+<h3>我的看法</h3>
+<ul>
+<li><b>好的地方：</b>遊戲變得更好懂。「抽人、組隊、看他們能打多深」比「研究每層放什麼怪」直覺很多，也更接近《獵魔村物語》的手感。</li>
+<li><b>要留意的地方：</b>地城會變成一條進度條，玩家在地城裡能做的決定變少。所以村莊和隊伍這邊的選擇要夠多，這也是我建議保留懸賞、並加上「推薦」和隊伍加成的原因。</li>
+<li><b>最大的風險是節奏。</b>走路時間、等隊友的時間都會影響收入。這部分我會用整局機器人反覆跑到順為止。</li>
+</ul>
+
+<h2 id="work">工作量</h2>
+<div class="card"><b>階段 A　固定樓層＋交錯樓梯</b><br>樓層表、新的地城美術、簡化的樓層畫面、升級。</div>
+<div class="card"><b>階段 B　隊伍與遠征</b><br>自動組隊、一起行動、逐層通過、撤退、傳送點。這是最大的一塊，等於重寫勇士在地城的行為。</div>
+<div class="card"><b>階段 C　卡池與推薦</b><br>招募所、兩個卡池、保底、替換、三顆推薦按鈕。</div>
+<div class="card"><b>階段 D　重新平衡與總測試</b><br>任務文字、機器人重跑、三種螢幕的手指測試。</div>
+<p>我估計總共 2–3 小時。每個階段做完都會跑測試；全部做完後更新同一個網址。</p>
+
+<h2 id="ask">需要你決定的四件事</h2>
+<div class="card q"><p><b>① 通過一層的條件？</b></p>
+<p>我建議：<b>要打倒擋路的怪才能往下。</b></p>
+<p class="sub">另一個選擇是只要走過去就好，不一定要打。比較快，但「一層一層打」的感覺會變淡。</p></div>
+<div class="card q"><p><b>② 每次都從 B1 出發嗎？</b></p>
+<p>我建議：<b>打倒守層頭目後開通傳送點</b>，可以從那個地帶的第一層出發；撤退時直接傳回村莊。</p>
+<p class="sub">如果你要每次都從 B1 走到底，後期一趟來回會超過四分鐘。</p></div>
+<div class="card q"><p><b>③ 樓層「升級」是變肥還是變強？</b></p>
+<p>我建議：<b>變肥</b>（怪更多、獎勵更多），強度只看深度。</p>
+<p class="sub">如果你說的「升級層數」其實只是指「花錢開下一層」，那就不需要單層升級，告訴我一聲。</p></div>
+<div class="card q"><p><b>④ 推薦買裝備時，誰出錢？</b></p>
+<p>我建議：<b>勇士用自己的錢</b>，你只是叫他優先去買。</p>
+<p class="sub">另一個選擇是你可以直接送他金幣或裝備。比較直接，但會讓「勇士自己賺錢消費」的循環變弱。</p></div>
+<p>四題都照我的建議的話，回「照建議」就可以，我從階段 A 開始。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地下層主｜遊戲計劃書</title>
+<style>
+:root{--bg:#141021;--card:#241b38;--line:#4a3a72;--text:#ece6f7;--dim:#a99cc9;--gold:#ffd95a;--green:#8dffb0;--red:#ff9a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.vs{display:grid;grid-template-columns:1fr;gap:0;margin:12px 0}
+.vs div{padding:10px 14px;border:2px solid var(--line)}
+.vs div:first-child{background:#1b1630;border-radius:10px 10px 0 0;border-bottom:0}
+.vs div:last-child{background:var(--card);border-radius:0 0 10px 10px}
+.vs small{display:block;color:var(--dim);font-size:13px}
+.flow{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.flow p{margin:2px 0}
+.flow .ar{color:var(--dim);text-align:center;margin:0}
+main{max-width:720px;margin:0 auto;padding:20px 18px 80px}
+h1{font-size:30px;color:var(--gold);margin:12px 0 4px}
+h2{font-size:22px;color:var(--gold);margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--line)}
+h3{font-size:18px;color:var(--green);margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.sub{color:var(--dim);font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.card b{color:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:2px}
+.done{background:#1f5a3a;color:var(--green)}
+.new{background:#5a3a1f;color:var(--gold)}
+.grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.grid span:nth-child(odd){color:var(--gold);white-space:nowrap}
+nav a{display:inline-block;color:var(--dim);margin:0 10px 4px 0;font-size:15px}
+a{color:var(--green)}
+.q{border-color:var(--red)}
+.q b{color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+<h1>地下層主</h1>
+<p class="sub">遊戲提案 第 2 版 · 2026-12-28 · 參考《獵魔村物語》重新設計 · <a href="./">目前的遊戲</a> · <a href="plan-v1.html">第 1 版</a></p>
+<nav>
+<a href="#a">分析</a><a href="#b">定位</a><a href="#c">循環</a><a href="#d">勇士</a><a href="#e">地城</a><a href="#f">村莊</a><a href="#g">經濟</a><a href="#h">長期目標</a><a href="#i">開發階段</a><a href="#j">要你決定</a>
+</nav>
+
+<div class="card">
+<p><b>這一版最大的改變：</b>第 1 版是「你養一位勇士」。研究《獵魔村物語》後，我認為它成熟的原因不在內容多，而在一個結構：<b>一群勇士自己過生活，你經營他們生活的地方。</b></p>
+<p>所以第 2 版改成：一群勇士住在你往上蓋的村莊，自己決定何時下你往下挖的地城；他們賺到的錢，會花在你開的店裡。</p>
+</div>
+
+<h2 id="a">A. 《獵魔村物語》為什麼耐玩</h2>
+<p>我整理出六個設計支柱，每個都附上我們怎麼用。</p>
+
+<h3>① 獵人是自主的，你不是操作者</h3>
+<div class="vs"><div><small>它怎麼做</small>獵人自己出門打怪、撿東西，餓了累了受傷了自己回村找對應的建築。玩家不下指令打仗。</div><div><small>我們怎麼用</small>勇士從「照固定路線走一趟」改成有自己判斷的角色：自己選樓層、自己決定何時回村。畫面上會同時有好幾個人在上下走動。</div></div>
+
+<h3>② 需求創造了村莊存在的理由</h3>
+<div class="vs"><div><small>它怎麼做</small>獵人有生命、飽食、心情、體力四種狀態。醫務所、餐館、酒館、旅店各對應一種。心情太差不肯出門，太餓不肯戰鬥。</div><div><small>我們怎麼用</small>照用這四種需求。這正好回答第 1 版沒解決的問題：村莊為什麼重要。少一棟，勇士就卡住。</div></div>
+
+<h3>③ 兩個錢包：獵人的錢和村莊的錢</h3>
+<div class="vs"><div><small>它怎麼做</small>獵人打怪賺自己的金幣，再花在你的餐館、旅店、武器店。村莊的收入來自獵人的消費。你是老闆，他們是客人。</div><div><small>我們怎麼用</small>完全採用。這是整個經濟的核心：勇士越強，賺越多，在你店裡花越多。</div></div>
+
+<h3>④ 供應鏈：材料來自戰場</h3>
+<div class="vs"><div><small>它怎麼做</small>餐館的食物、旅店的床、鐵匠的武器都要材料。材料由獵人打怪帶回，你透過交易所向他們收購。</div><div><small>我們怎麼用</small>採用，而且這裡是我們能超越它的地方，見 B 節。</div></div>
+
+<h3>⑤ 獵人有好有壞，來來去去</h3>
+<div class="vs"><div><small>它怎麼做</small>獵人會自己來訪，職業、等級和特性都是隨機的，分普通、稀有、精良、英雄、傳說等階級。村裡名額有限，要決定留誰、請誰走。</div><div><small>我們怎麼用</small>採用，簡化成四個階級。不做抽卡和付費。</div></div>
+
+<h3>⑥ 一層疊一層的長期目標</h3>
+<div class="vs"><div><small>它怎麼做</small>等級 100 可以轉生，重置等級換取永久強化和特性點數；轉生次數解鎖更高難度。另有地下城、野外頭目、學院技能、裝備強化、任務鏈。</div><div><small>我們怎麼用</small>採用轉生、頭目、學院、強化和任務鏈。難度模式改成「更深的地帶」。</div></div>
+
+<p class="sub">資料來源見頁尾。官方說明頁和部分 wiki 擋住自動讀取，上面的內容是用多個攻略站互相對照的；裝備是玩家給還是獵人自己買，各家說法不一，我採用「獵人自己買」的設計。</p>
+
+<h2 id="b">B. 我們的定位</h2>
+<div class="card">
+<p><b>一句話：</b>你是地底的核心。往上蓋一座讓勇士生活的村莊，往下挖一座讓他們變強的地城，經營兩者之間的循環。</p>
+</div>
+<h3>和《獵魔村物語》不一樣的三件事</h3>
+<ol>
+<li><b>垂直的世界。</b>它是平面的村莊加外面的野地。我們是一張剖面圖：上面是村莊，下面是地城，勇士在中間上上下下，一眼看到所有人在做什麼。這是你喜歡的畫面，也最適合直式手機。</li>
+<li><b>戰場由你設計。</b>它的獵場是固定的。我們每一層放什麼怪由你決定，而<b>怪物決定掉什麼材料</b>。村裡缺食材就多放史萊姆，缺鐵就放骸骨騎士。地下的決定直接影響地上。</li>
+<li><b>沒有課金。</b>不做抽卡、廣告、體力限制。稀有勇士靠村莊的名聲吸引。</li>
+</ol>
+<h3>不照搬的部分</h3>
+<p>競技場、公會、世界頭目都需要伺服器，我們目前的網站做不到，這一版不做。</p>
+
+<h2 id="c">C. 核心循環</h2>
+<div class="flow">
+<p>勇士下地城，自己選打得過的樓層</p><p class="ar">↓</p>
+<p>打怪獲得<b>金幣、經驗、材料</b>（都進他自己的口袋）</p><p class="ar">↓</p>
+<p>餓了、累了、受傷了、心情差了，就回村</p><p class="ar">↓</p>
+<p>把材料賣給你的交易所，再到餐館、旅店、酒館、武器店<b>花錢</b></p><p class="ar">↓</p>
+<p>你賺到金幣，拿到材料</p><p class="ar">↓</p>
+<p>你蓋新建築、補貨、打造裝備、往下挖新樓層</p><p class="ar">↓</p>
+<p>勇士更強，下得更深，賺得更多</p>
+</div>
+<p>遊戲改成<b>連續進行</b>，不再是「一天一趟」。你隨時打開，都有人在打怪、有人在吃飯、有人在睡覺。</p>
+<h3>你實際在做的事</h3>
+<ul>
+<li>決定蓋什麼、升級什麼、挖多深、每層放什麼</li>
+<li>補貨和訂價：餐館賣什麼菜、鐵匠打什麼武器</li>
+<li>決定留哪些勇士</li>
+<li>發懸賞，引導勇士去你想要的樓層</li>
+<li>隨手點：地上的掉落物、路過的寶箱怪、任務獎勵</li>
+</ul>
+
+<h2 id="d">D. 勇士</h2>
+<h3>來訪與招募</h3>
+<p>流浪的勇士會定期來到村口。你看得到他的職業、階級和特性，決定要不要留。名額由「住宅」的層數決定，開局 3 人，最多約 12 人。滿了要請人離開才能換。</p>
+<h3>階級與特性</h3>
+<div class="grid">
+<span>階級</span><span>普通、稀有、英雄、傳說。階級越高，初始能力和成長越好，也越少出現。村莊名聲越高，好勇士越常來。</span>
+<span>職業</span><span>騎士（坦）、鬥士（近戰）、游俠（遠程）、術士（範圍）。頭目戰需要搭配。</span>
+<span>特性</span><span>每人 1–3 個，約 16 種。例如「大胃王」吃得多但生命高、「夜貓子」不太需要睡、「守財奴」賺得多但很少消費。</span>
+</div>
+<p>特性讓每個勇士有個性，也讓「留誰」變成真正的選擇。</p>
+<h3>四種需求</h3>
+<div class="grid">
+<span>生命</span><span>太低會回村找醫務所，或喝自己買的藥水</span>
+<span>飽食</span><span>太低不肯戰鬥，要去餐館</span>
+<span>體力</span><span>太低要回旅店睡覺</span>
+<span>心情</span><span>太低不肯下地城，要去酒館。打輸、沒地方睡會扣心情</span>
+</div>
+<h3>他們怎麼做決定</h3>
+<ul>
+<li>狀態都好：下地城，去「打得過的最深一層」，或去有懸賞的樓層</li>
+<li>有需求：回村，去對應的建築排隊；沒有那棟建築或缺貨，就乾等並扣心情</li>
+<li>口袋有錢：逛武器店和藥水店，買比身上更好的裝備</li>
+</ul>
+<h3>倒下與轉生</h3>
+<ul>
+<li><b>倒下：</b>在核心復活，要等一段時間並付費，等級不掉。</li>
+<li><b>轉生：</b>等級封頂後可以在核心轉生。等級歸 1，換來永久能力加成、特性點數和新外觀。轉生次數是進入更深地帶的條件。</li>
+</ul>
+<p>你最初立約的那個孩子是<b>首席勇士</b>，不會離開，劇情跟著他走。「培養我的勇士」的感覺保留在他身上。</p>
+
+<h2 id="e">E. 地城（往下）</h2>
+<ul>
+<li><b>每層＝房間＋怪物＋密度</b>，由你設計。<i class="tag done">基礎已有</i></li>
+<li><b>怪物決定三件事：</b>難度、掉落的材料、練到的能力。</li>
+<li><b>密度：</b>每層可調怪物數量。多了賺得快，但勇士更容易倒。</li>
+<li><b>多人同時：</b>不同勇士在不同樓層，同一層可以好幾個人一起打。</li>
+<li><b>懸賞：</b>你指定一種怪物出賞金，勇士會優先去打，並得到額外經驗。這是你間接指揮的方式。</li>
+<li><b>守層頭目：</b>每 10 層有一隻。你決定何時召集全員挑戰，打贏才能繼續往下挖。</li>
+<li><b>地帶：</b>每 10 層換一個，共 5 個：洞窟、古代遺跡、熔岩帶、冰晶湖、深淵。新地帶有新怪物、新材料、更高階的裝備。</li>
+</ul>
+<h3>怪物與材料（第一地帶示範）</h3>
+<div class="grid">
+<span>史萊姆</span><span>果凍 → 餐館的甜點</span>
+<span>毒菇人</span><span>菇 → 餐館的主菜、藥水</span>
+<span>火蝙蝠</span><span>皮膜 → 旅店的床、皮甲</span>
+<span>骸骨騎士</span><span>鐵片 → 武器、盔甲</span>
+<span>酒桶怪</span><span>麥汁 → 酒館的飲料</span>
+<span>寶箱怪</span><span>不掉材料，掉大量金幣</span>
+</div>
+<p>目標：5 個地帶共約 20 種怪物、20 種材料。</p>
+
+<h2 id="f">F. 村莊（往上）</h2>
+<p>每棟一層，可以升級。升級後服務更快、能同時接待更多人、能賣更高級的東西。</p>
+<h3>服務：滿足需求，收勇士的錢</h3>
+<div class="grid">
+<span>旅店</span><span>睡覺回體力。床位有限</span>
+<span>餐館</span><span>吃飯回飽食。要食材，你決定菜單</span>
+<span>酒館</span><span>喝酒回心情。要麥汁</span>
+<span>醫務所</span><span>治療。要藥草</span>
+</div>
+<h3>生產與商店：把材料變成商品</h3>
+<div class="grid">
+<span>鐵匠鋪</span><span>打造武器和盔甲，放到店裡賣</span>
+<span>煉金室</span><span>做藥水</span>
+<span>武器店、防具店、藥水店</span><span>勇士用自己的錢來買</span>
+<span>強化爐</span><span>勇士付錢強化裝備，有機率失敗</span>
+</div>
+<h3>功能</h3>
+<div class="grid">
+<span>交易所</span><span>向勇士收購材料，你設定要收什麼</span>
+<span>住宅</span><span>決定能住幾位勇士</span>
+<span>學院</span><span>勇士付錢學技能；你研究全村加成</span>
+<span>懸賞板</span><span>發布懸賞</span>
+<span>瞭望塔</span><span>提高名聲，吸引更好的勇士來訪</span>
+<span>核心</span><span>在地城最底。復活、轉生，等級決定其他建築能升多高</span>
+</div>
+<p>共約 16 種。<b>缺貨是遊戲的主要壓力來源：</b>餐館沒菜，勇士餓著不下地城，你就沒收入。</p>
+
+<h2 id="g">G. 經濟</h2>
+<div class="grid">
+<span>勇士的金幣</span><span>來自打怪和賣材料。花在吃、睡、喝、治療、裝備、強化、技能</span>
+<span>村莊的金幣</span><span>來自勇士的消費。花在收購材料、蓋和升級、挖地城、復活費</span>
+<span>魔晶</span><span>只從守層頭目和深層取得，用來升級核心和解鎖新種類</span>
+</div>
+<p>設計重點：<b>錢在勇士和你之間來回流動。</b>你向他們買材料，他們向你買服務。哪一段卡住，整個循環就慢下來，那就是你下一個要解決的問題。</p>
+<h3>平衡方法</h3>
+<p>這種經濟最難的是平衡。我會寫一個不顯示畫面的模擬器，讓整個村莊自動跑幾千分鐘，確認不會通貨膨脹，也不會所有人餓死，再給你玩。</p>
+
+<h2 id="h">H. 長期目標</h2>
+<ol>
+<li><b>任務鏈。</b>畫面上永遠有下一個小目標，例如「蓋一間餐館」「讓 3 位勇士到 10 級」。它同時是新手引導。</li>
+<li><b>核心等級。</b>決定建築的等級上限，是村莊的主進度。</li>
+<li><b>守層頭目與地帶。</b>每 10 層一個大關卡，共 5 個。</li>
+<li><b>轉生。</b>每位勇士的個人長期目標。</li>
+<li><b>裝備。</b>5 個階級，加上強化到 +10。</li>
+<li><b>強敵來襲。</b>保留現在的設計：定期有強敵攻擊村莊，全員迎戰，提前公布弱點。</li>
+<li><b>圖鑑和成就。</b>收集怪物、勇士特性、裝備。</li>
+</ol>
+<h3>劇情</h3>
+<p>《獵魔村物語》幾乎沒有劇情。我建議改成輕量：保留第 1 版的五章大綱，但只在每個地帶開始和打倒守層頭目時出現幾句對白，力氣放在系統上。</p>
+<h3>離線</h3>
+<p>關掉遊戲後，依你離開前的平均收入給一筆金幣和材料，最多 8 小時。</p>
+
+<h2 id="i">I. 開發階段</h2>
+<p>和現有版本的關係：畫面風格、剖面圖、房間和怪物的畫法、建造視窗都留用。<b>勇士的行為和經濟要重寫</b>，這是最大的一塊。</p>
+<div class="card"><b>階段 1　活的村莊</b><br>多位勇士自主行動、四種需求、旅店／餐館／酒館／醫務所、勇士錢包、消費變成你的收入、連續時間。<br><span class="sub">做完後：你會看到一群人自己下去打怪、上來吃飯睡覺，錢自己進來。這一階段決定整個方向對不對。</span></div>
+<div class="card"><b>階段 2　供應鏈與裝備</b><br>怪物掉材料、交易所、建築存貨、鐵匠、煉金、三種商店、勇士自己買裝備。<br><span class="sub">做完後：地下放什麼怪，會影響地上賣什麼。</span></div>
+<div class="card"><b>階段 3　招募與個性</b><br>勇士來訪、四個階級、四種職業、特性、住宅名額、請人離開、名聲。<br><span class="sub">做完後：每個勇士都不一樣，留誰是個決定。</span></div>
+<div class="card"><b>階段 4　深度</b><br>守層頭目、五個地帶、轉生、學院、強化、懸賞、怪物密度。<br><span class="sub">做完後：有好幾層長期目標可以追。</span></div>
+<div class="card"><b>階段 5　引導與目標</b><br>任務鏈、強敵來襲、圖鑑、成就、輕量劇情。<br><span class="sub">做完後：新玩家知道每一步要做什麼。</span></div>
+<div class="card"><b>階段 6　打磨</b><br>音效音樂、離線收益、存檔匯出、整體平衡。<br><span class="sub">做完後：可以拿給朋友玩。</span></div>
+<p>工作量比第 1 版大。階段 1 是重寫，我估計要 40–60 分鐘；其餘每階段 30–60 分鐘。每個階段做完都會更新同一個網址讓你試。</p>
+
+<h3>先講清楚的限制</h3>
+<ul>
+<li><b>規模。</b>《獵魔村物語》是一個團隊經營多年的商業遊戲。我能做到的是<b>系統結構和它同一個等級</b>，內容量大約是它的五分之一。</li>
+<li><b>美術和聲音。</b>都是程式產生的像素圖和合成音，風格一致但細緻度有限。</li>
+<li><b>沒有連線功能。</b>存檔在手機瀏覽器裡，會提供匯出碼。</li>
+<li><b>真機。</b>到目前只在模擬手機上測過，同時十幾個角色的流暢度要靠你實測回報。</li>
+</ul>
+
+<h2 id="j">J. 需要你決定的兩件事</h2>
+<div class="card q">
+<p><b>① 改成一群勇士，可以嗎？</b></p>
+<p>我建議<b>可以</b>。這是《獵魔村物語》的根本，沒有它就沒有經濟循環。你原本想培養的那位，會以「首席勇士」的身分保留。</p>
+<p class="sub">如果你還是只想養一位，我會建議回到第 1 版的計劃，兩者是不同的遊戲。</p>
+</div>
+<div class="card q">
+<p><b>② 劇情要多重？</b></p>
+<p>我建議<b>輕量</b>：每個地帶幾句對白，重心放在經營。</p>
+<p class="sub">如果你想要第 1 版那種完整五章劇情，可以，放在階段 5，工作量會多一些。</p>
+</div>
+<p>兩題都同意的話回「照計劃」，我從階段 1 開始。</p>
+
+<h2>資料來源</h2>
+<ul class="sub">
+<li><a href="https://www.levelwinner.com/evil-hunter-tycoon-beginners-guide-tips-cheats-strategies-to-progress-fast-and-farm-more-efficiently/">Level Winner 新手攻略</a>（2020，建築、經濟、雙錢包）</li>
+<li><a href="https://www.pocketgamer.com/evil-hunter-tycoon/guide">Pocket Gamer 攻略</a>（2022）</li>
+<li><a href="https://evil-hunter-tycoons.fandom.com/wiki/Hunter:Tiers">Fandom wiki：獵人階級</a></li>
+<li><a href="https://www.mrguider.org/guides/evil-hunter-tycoon-reincarnation-guide-how-to-reincarnate-hunters/">MrGuider：轉生</a>、<a href="https://www.mrguider.org/guides/evil-hunter-tycoon-guide-to-hunters/">獵人</a></li>
+<li><a href="https://www.touchtapplay.com/evil-hunter-tycoon-tips-cheats-guide-to-play-better/">Touch Tap Play 攻略</a></li>
+<li><a href="https://www.supercheats.com/evil-hunter-tycoon-walkthrough-guide/hunter-guide">SuperCheats：獵人</a></li>
+<li><a href="https://apps.apple.com/us/app/id1493512288">App Store 頁面</a></li>
+</ul>
+</main>
+</body>
+</html>

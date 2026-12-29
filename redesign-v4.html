@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地下層主｜改版分析報告</title>
+<style>
+:root{--bg:#141021;--card:#241b38;--line:#4a3a72;--text:#ece6f7;--dim:#a99cc9;--gold:#ffd95a;--green:#8dffb0;--red:#ff9a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.vs{display:grid;grid-template-columns:1fr;gap:0;margin:12px 0}
+.vs div{padding:10px 14px;border:2px solid var(--line)}
+.vs div:first-child{background:#1b1630;border-radius:10px 10px 0 0;border-bottom:0}
+.vs div:last-child{background:var(--card);border-radius:0 0 10px 10px}
+.vs small{display:block;color:var(--dim);font-size:13px}
+.flow{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.flow p{margin:2px 0}
+.flow .ar{color:var(--dim);text-align:center;margin:0}
+main{max-width:720px;margin:0 auto;padding:20px 18px 80px}
+h1{font-size:30px;color:var(--gold);margin:12px 0 4px}
+h2{font-size:22px;color:var(--gold);margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--line)}
+h3{font-size:18px;color:var(--green);margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.sub{color:var(--dim);font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.card b{color:var(--gold)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:2px}
+.done{background:#1f5a3a;color:var(--green)}
+.new{background:#5a3a1f;color:var(--gold)}
+.grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0}
+.grid span:nth-child(odd){color:var(--gold);white-space:nowrap}
+nav a{display:inline-block;color:var(--dim);margin:0 10px 4px 0;font-size:15px}
+a{color:var(--green)}
+.q{border-color:var(--red)}
+.q b{color:var(--red)}
+.keep{border-color:#2f8a4e}.keep b{color:var(--green)}
+.cut{border-color:#a83a4a}.cut b{color:var(--red)}
+.phone{background:#141021;border:3px solid #5a4a8a;border-radius:18px;padding:10px;margin:14px auto;max-width:340px;font-size:14px;line-height:1.5}
+.phone .bar{background:#241b38;border:2px solid #4a3a72;border-radius:8px;padding:6px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.phone .row{background:#30264a;border:2px solid #4a3a72;border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.phone .btn{background:#4a3a80;border:2px solid #7a6ab0;border-radius:6px;padding:6px 12px;white-space:nowrap}
+.phone .go{background:#2f8a4e;border-color:#5fba7e;text-align:center;padding:10px;border-radius:8px;margin-top:8px}
+.phone .gold{color:var(--gold)}.phone .up{color:var(--green)}.phone .down{color:var(--red)}.phone .dim{color:var(--dim)}
+.phone .tabs{display:flex;gap:6px;margin-bottom:8px}.phone .tabs span{flex:1;text-align:center;background:#30264a;border:2px solid #4a3a72;border-radius:6px;padding:5px 0}
+.phone .tabs .on{background:#5a4390;border-color:var(--gold);color:var(--gold)}
+.cap{text-align:center;color:var(--dim);font-size:14px;margin-top:-6px}
+</style>
+</head>
+<body>
+<main>
+<h1>改版分析報告</h1>
+<p class="sub">地下層主 · 2026-12-29 · 只有分析，沒有動程式 · <a href="./">目前的遊戲</a></p>
+<nav>
+<a href="#a">結論</a><a href="#b">挑戰</a><a href="#c">地城</a><a href="#d">勇士</a><a href="#e">裝備</a><a href="#f">生活</a><a href="#g">經濟</a><a href="#h">介面</a><a href="#i">增刪</a><a href="#j">風險</a><a href="#k">階段</a><a href="#l">要你決定</a>
+</nav>
+
+<h2 id="a">結論</h2>
+<div class="card">
+<p><b>這個方向可行，而且比現在的版本更有機會好玩。</b>它把遊戲從「看著數字變大」改成「卡關、想辦法、突破」。</p>
+<p>你確認的三件事我都採用：只管 4 位勇士、裝備直接用金幣買（材料和鐵匠都拿掉）、勇士在村莊裡仍然自己過生活。</p>
+<p><b>代價要先講清楚：</b>現有系統大約有四成會被拿掉，地城和角色這兩塊要重寫。這已經是另一款遊戲了，比較接近「小隊養成 RPG 加上生活模擬」，不再是經營類。</p>
+</div>
+<p>一句話描述新的遊戲：</p>
+<div class="card"><p><b>你帶一支 4 人小隊往地底打。他們自己過日子，你決定他們變成什麼樣的戰士。</b></p></div>
+
+<h2 id="b">B. 挑戰從哪裡來</h2>
+<p>有挑戰感需要三樣東西同時存在。現在的版本三樣都缺。</p>
+<div class="grid">
+<span>一道牆</span><span>進度被「打不打得過」擋住，不是被金幣擋住。你的提案有。</span>
+<span>解法</span><span>卡關時你有東西可以調整，而且調整有對錯。你的提案有（配點、裝備）。</span>
+<span>代價</span><span>失敗要痛一點，但不能讓人想刪遊戲。這需要補上。</span>
+</div>
+
+<h3>最關鍵的補強：每層要考不同的東西</h3>
+<p>如果每一層都只是「數字更大的怪」，最好的配法永遠是全點攻擊，配點就失去意義。所以每層的怪要帶一個<b>特性</b>，而且事先告訴你：</p>
+<div class="grid">
+<span>厚甲</span><span>每一下傷害都被扣掉一截。出手快但每下很輕的打不動，要點<b>力量</b>或換重武器。</span>
+<span>迅捷</span><span>很會閃。要點<b>專注</b>提高命中，或用術士的範圍招式。</span>
+<span>成群</span><span>數量多。單體輸出會被圍毆，需要範圍攻擊和坦克。</span>
+<span>重擊</span><span>打得慢但一下很痛。要點<b>體魄</b>，或靠敏捷閃掉。</span>
+<span>劇毒</span><span>持續扣血，拖越久越虧。要速戰速決，或帶藥水。</span>
+</div>
+<p>魔王則是把兩三種特性組合起來，再加上自己的招式，例如到某個血量會召喚小怪，或開一段時間的護盾。</p>
+
+<h3>出發前看得到情報</h3>
+<p>點任何一層，會看到這層的特性、建議的對策，以及用你現在的小隊估算的結果。這張卡是整個遊戲的「題目」。</p>
+<div class="phone">
+<div class="bar"><b class="gold">B8 石像鬼 ×3</b><span class="btn">關閉</span></div>
+<div class="row"><span>特性：<b class="down">厚甲</b></span><span class="dim">每下傷害 −12</span></div>
+<div class="row"><span>建議</span><span>力量、重武器</span></div>
+<div class="row"><span>你的小隊</span><span class="down">游俠幾乎打不動</span></div>
+<div class="row"><span>預估</span><span class="down">危險：坦克撐不到打完</span></div>
+<div class="go">去調整小隊</div>
+</div>
+<p class="cap">樓層情報卡（示意）</p>
+
+<h3>失敗的代價</h3>
+<ul>
+<li>全隊倒下：被抬回旅店，要休養一段時間，心情下降。進度不會倒退。</li>
+<li>魔王戰打輸：同上，另外要再等一下才能重新挑戰。</li>
+<li>不做「死亡就消失」或「掉裝備」。對放置類手機遊戲來說太重。</li>
+</ul>
+
+<h2 id="c">C. 地城</h2>
+<ul>
+<li><b>不用挖。</b>一開始只有 B1。小隊把一層的怪清光，下一層就開放。</li>
+<li><b>畫面上永遠只有 5 層。</b>第 5 層是魔王層。</li>
+<li><b>魔王由你決定何時挑戰。</b>小隊不會自己去送死。按下挑戰後全員下去打。</li>
+<li><b>打倒魔王後地層下陷：</b>舊的 5 層塌掉，新的 5 層升上來，佈景和怪物換一批。這就是進入下一章。</li>
+<li><b>平常：</b>小隊照現在的方式行動，從第 1 層打到能打的最深一層，有人撐不住就一起回村。</li>
+</ul>
+<p>這個設計順便解決了兩個老問題：樓層多了要捲很久、越深走路越久。因為永遠只有 5 層，這兩件事都不存在了。</p>
+<h3>卡關時去哪裡練</h3>
+<p>下陷後舊樓層就沒了，所以新一章的第 1 層不能太難。我會把它設成和上一章第 4 層差不多，確保小隊至少有一層能穩定打，用來升級和賺錢。</p>
+<h3>內容量</h3>
+<p>現有美術夠做 5 章共 25 層。打完之後進入「無盡模式」：樓層重複出現，但會隨機加上特性組合，數值繼續往上。</p>
+
+<h2 id="d">D. 勇士</h2>
+<h3>四個人</h3>
+<p>從主角一人開始，前幾章陸續招募到 4 人。之後抽到更好的可以替換。招募維持用魔晶。</p>
+<h3>職業由你選</h3>
+<p>我建議招募時抽的是「人」（稀有度和個性特性），<b>職業由你指定</b>，之後也能付錢轉職。這樣隊伍組成才是你的決定，例如兩個騎士加兩個術士也行。</p>
+<div class="grid">
+<span>騎士</span><span>坦克。怪會優先打他。體魄的效果加倍。</span>
+<span>鬥士</span><span>近戰輸出。力量的效果加倍，擅長對付厚甲。</span>
+<span>游俠</span><span>遠程。出手快，敏捷的效果加倍，怕厚甲。</span>
+<span>術士</span><span>範圍攻擊。擅長對付成群，本身很脆。</span>
+</div>
+<p>到一定等級可以進階，每個職業有兩條路，例如騎士可以走「守護者」（更硬）或「聖騎士」（能幫隊友回血）。目前遊戲裡沒有補血角色，進階職業可以補上這個位置。</p>
+
+<h3>能力配點</h3>
+<p>每升一級拿 3 點，自己分配到四項能力：</p>
+<div class="grid">
+<span>力量</span><span>每一下的傷害。對付厚甲。</span>
+<span>敏捷</span><span>出手速度和閃避。對付重擊。</span>
+<span>體魄</span><span>生命和減傷。對付劇毒和魔王的範圍招式。</span>
+<span>專注</span><span>命中、暴擊和技能發動頻率。對付迅捷。</span>
+</div>
+<div class="phone">
+<div class="tabs"><span class="on">能力</span><span>裝備</span><span>職業</span><span>生活</span></div>
+<div class="bar"><b>小燁　鬥士 Lv12</b><span class="gold">剩 6 點</span></div>
+<div class="row"><span>力量 <b>14</b> <span class="up">+3</span></span><span><span class="btn">−</span> <span class="btn">＋</span></span></div>
+<div class="row"><span>敏捷 <b>6</b></span><span><span class="btn">−</span> <span class="btn">＋</span></span></div>
+<div class="row"><span>體魄 <b>9</b> <span class="up">+1</span></span><span><span class="btn">−</span> <span class="btn">＋</span></span></div>
+<div class="row"><span>專注 <b>3</b></span><span><span class="btn">−</span> <span class="btn">＋</span></span></div>
+<div class="row"><span class="dim">攻擊 38 <span class="up">→ 47</span>　生命 210 <span class="up">→ 222</span></span></div>
+<div class="row"><span>對 B8 的預估</span><span class="up">危險 → 打得過</span></div>
+<div class="tabs"><span>推薦配點</span><span>重置 80 金</span></div>
+<div class="go">確定</div>
+</div>
+<p class="cap">配點畫面（示意）</p>
+<p>幾個設計重點：</p>
+<ul>
+<li><b>按「確定」才生效。</b>之前可以隨便加減試，下面會即時顯示數值變化，以及對目前卡關那層的預估。</li>
+<li><b>推薦配點：</b>不想研究的人按一下就照職業的標準配法分配。4 個人每級都要配，沒有這顆按鈕會很累。</li>
+<li><b>重置很便宜。</b>配錯不該被懲罰，換配法本來就是解題的一部分。</li>
+<li>按鈕都夠大，加和減中間隔開，避免點錯。</li>
+</ul>
+
+<h3>技能</h3>
+<p>每 5 級拿 1 點技能點，在自己職業的幾個技能裡選。技能也是對策的一部分，例如鬥士的「破甲」專門對付厚甲。</p>
+
+<h2 id="e">E. 裝備與商店</h2>
+<ul>
+<li><b>直接用村莊的金幣買。</b>沒有材料、沒有製作、沒有鐵匠。</li>
+<li><b>三個部位：</b>武器、防具、飾品。</li>
+<li><b>每一階有 2–3 種取向可以選。</b>例如同一階的武器有「重劍」（每下很痛但慢）和「細劍」（快但輕）。這樣買裝備是選擇，而不只是買更貴的。</li>
+<li><b>新的一章解鎖新的一階。</b>商店等級也會影響能買到什麼。</li>
+<li><b>強化：</b>花金幣把裝備 +1 到 +5。</li>
+<li><b>藥水：</b>幫小隊買一批帶下去，用完要再補。</li>
+<li>換下來的舊裝備自動折價賣掉，不用管理背包。</li>
+</ul>
+<div class="phone">
+<div class="tabs"><span>小燁</span><span class="on">米菈</span><span>貝拉</span><span>雷恩</span></div>
+<div class="tabs"><span class="on">武器</span><span>防具</span><span>飾品</span><span>藥水</span></div>
+<div class="row"><span class="dim">現在：鐵弓　攻擊 +12</span></div>
+<div class="row"><span><b>長弓</b><br><span class="up">攻擊 +9</span>　<span class="down">速度 −5%</span></span><span class="btn gold">320 金</span></div>
+<div class="row"><span><b>短弓</b><br><span class="up">攻擊 +3　速度 +12%</span></span><span class="btn gold">300 金</span></div>
+<div class="row"><span><b>破甲弩</b>　<span class="dim">第 3 章解鎖</span></span><span class="dim">鎖定</span></div>
+<div class="bar"><span>你有 <b class="gold">1,240</b> 金</span><span class="dim">舊裝備折抵 60</span></div>
+</div>
+<p class="cap">裝備商店（示意）</p>
+<p>上面一排選人，第二排選部位，下面是可以買的東西。每件都直接顯示「比現在身上的好多少、差多少」，綠色是變好，紅色是變差。買了就直接穿上。</p>
+
+<h2 id="f">F. 村莊與勇者的生活</h2>
+<p>勇士在村裡仍然自己行動，用自己打怪賺的錢過生活。你負責的是把這些地方蓋出來、升級。</p>
+<h3>四種想要的東西</h3>
+<div class="grid">
+<span>吃飯</span><span>已經有了。改成不需要食材；餐館等級越高，菜越好，吃完有戰鬥加成。</span>
+<span>娛樂</span><span>已經有酒館。可以再加幾種，不同個性的勇士喜歡不同的地方。</span>
+<span>裝潢</span><span>每位勇士在旅店有自己的房間。他會存錢買家具，家具看得到，也會提高他休息的效果。</span>
+<span>交往</span><span>兩位勇士一起吃飯、出遊會累積感情。感情好的兩人一起戰鬥有加成。</span>
+</div>
+<h3>每一項都要回饋到戰鬥</h3>
+<p>這是原則。生活過得好的勇士有「士氣」加成，過得差的會變弱。打魔王前讓全隊吃好睡好，是備戰的一部分。沒有這個連結，生活系統就只是雜事。</p>
+<h3>願望</h3>
+<p>勇士會不定期冒出願望，例如「想要一張好床」「想和貝拉去花園」。大部分他們會自己去做；做不到的時候（村裡沒有那個地方，或錢不夠）會顯示給你看，那就是你下一步該蓋什麼的提示。</p>
+<h3>我對交往的建議</h3>
+<p>交往是四項裡最複雜的，牽涉兩個人的行程、地點和感情數值。我建議放在最後做，先確認前面的東西好玩。</p>
+
+<h2 id="g">G. 經濟</h2>
+<div class="flow">
+<p>小隊打怪 → <b>勇士拿到金幣</b>（他們自己的）</p><p class="ar">↓</p>
+<p>勇士回村吃飯、娛樂、付房租、買家具、約會</p><p class="ar">↓</p>
+<p>這些消費變成<b>村莊的金幣</b>（你的）</p><p class="ar">↓</p>
+<p>你買裝備、強化、蓋和升級建築</p><p class="ar">↓</p>
+<p>小隊更強，打得更深，賺得更多</p>
+</div>
+<p>另外，每層第一次打通和打倒魔王會直接給你金幣和魔晶，這是推進的獎勵。</p>
+<p>要注意的地方：只有 4 個客人，村莊收入會比現在少很多，所以所有價格都要重新算。我會像之前一樣用機器人整局跑過來調。</p>
+
+<h2 id="h">H. 介面總覽</h2>
+<p>底部五個分頁改成：</p>
+<div class="grid">
+<span>小隊</span><span>四位勇士。點進去有能力、裝備、職業、生活四頁。這是你最常用的地方。</span>
+<span>商店</span><span>裝備和藥水，就是上面那張示意圖。</span>
+<span>地城</span><span>五層的情報卡，以及挑戰魔王。</span>
+<span>村莊</span><span>蓋空房、選建築、升級。沿用現在的做法。</span>
+<span>選單</span><span>任務、圖鑑、設定。</span>
+</div>
+<p>畫面主體維持現在的剖面圖：上面村莊、下面五層地城。操作規則也維持：按鈕夠大、不可復原的動作先確認、面板開關方式一致。</p>
+
+<h2 id="i">I. 留下什麼、拿掉什麼</h2>
+<div class="card keep"><b>留下</b><br>剖面畫面和美術、村莊的房間與建築、勇士在村裡的自主行為和需求、旅店規則（付不起睡路邊）、小隊一起下地城、左右交錯的樓梯、魔王戰、招募、任務和成就、音效、存檔、三套自動測試、整個介面元件。</div>
+<div class="card"><b>重寫</b><br>地城的進度（打通開放、五層循環、下陷）<br>角色系統（配點、職業選擇、進階、技能點）<br>裝備系統（直接購買、多種取向、三個部位）<br>怪物（加上特性）<br>勇士頁和商店的介面<br>全部數值</div>
+<div class="card cut"><b>拿掉</b><br>材料、倉庫、交易所、鐵匠鋪、煉金室、三間商店建築（改成一個商店介面）<br>挖地城、樓層豐饒度、懸賞<br>多支小隊、最多 12 人<br>勇士自己買裝備、推薦購買、自己學技能、自己強化<br>研究（併入村莊升級）</div>
+<p>強敵來襲和轉生我建議先保留但暫時關掉，等核心好玩了再決定要不要接回來。</p>
+
+<h2 id="j">J. 風險</h2>
+<ul>
+<li><b>難度最難抓。</b>牆太矮沒有挑戰，太高會挫折。目標是每次卡關花 5–15 分鐘準備就能過。這要靠機器人反覆測，也要靠你實際玩。</li>
+<li><b>特性和對策要真的有差。</b>如果實際玩起來還是全點力量最強，整個設計就失敗了。這是我第一階段最優先要驗證的。</li>
+<li><b>操作量。</b>4 個人、4 項能力、3 個部位，如果每一級都要處理會變成負擔。推薦配點和清楚的比較顯示是必要的。</li>
+<li><b>村莊可能變得太輕。</b>沒有材料和供應鏈之後，村莊的決定變少。要靠「建築等級影響戰鬥加成」來維持它的重要性。</li>
+<li><b>方向又變了一次。</b>這是第四個方向。每次大改都會丟掉一部分做好的東西。我建議這次先把最小的循環做出來給你玩，確認對了再往下加。</li>
+</ul>
+
+<h2 id="k">K. 開發階段</h2>
+<div class="card"><b>階段 1　核心循環</b><br>拿掉材料和製作。地城改成打通開放、五層、魔王、下陷。能力配點（含推薦和重置）。裝備商店。怪物特性和情報卡。固定 4 人。<br><span class="sub">做完後：你可以判斷「有沒有挑戰感」。這是最重要的一步，做完先給你玩。</span></div>
+<div class="card"><b>階段 2　職業</b><br>選職業、轉職、進階職業、技能點。<br><span class="sub">做完後：隊伍組成和培養方向有很多種。</span></div>
+<div class="card"><b>階段 3　生活</b><br>個人房間與裝潢、士氣、願望、更多娛樂場所。<br><span class="sub">做完後：勇士有個性，村莊有意義。</span></div>
+<div class="card"><b>階段 4　交往與收尾</b><br>感情系統、無盡模式、五章內容補齊、整體平衡。</div>
+<p>我估計階段 1 要 2 小時左右，是最大的一塊；其餘每階段 1–1.5 小時。每個階段都會跑完測試再上線。</p>
+
+<h2 id="l">L. 需要你決定的四件事</h2>
+<div class="card q"><p><b>① 職業由你選，還是抽到什麼是什麼？</b></p>
+<p>我建議<b>由你選</b>，並且可以付錢轉職。抽卡只決定稀有度和個性。</p></div>
+<div class="card q"><p><b>② 魔王由你按下挑戰，還是小隊走到第 5 層自動開打？</b></p>
+<p>我建議<b>由你按</b>。這樣備戰才有意義，也不會一直看到他們去送死。</p></div>
+<div class="card q"><p><b>③ 家具和約會的錢，誰出？</b></p>
+<p>我建議<b>勇士自己出</b>，你負責把地方蓋出來。這樣「他們花錢、你賺錢」的循環才完整，也符合你說的「勇者有自己想要的東西」。</p></div>
+<div class="card q"><p><b>④ 先做階段 1 給你試，還是四個階段一次做完？</b></p>
+<p>我建議<b>先做階段 1</b>。挑戰感對不對，只有玩了才知道；確認之後再做後面三個階段，風險小很多。</p></div>
+<p>四題都同意的話回「照建議」，我就從階段 1 開始。</p>
+</main>
+</body>
+</html>
